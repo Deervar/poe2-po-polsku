@@ -1,69 +1,74 @@
-# Path of Exile 2 po polsku / in Polish
+# Path of Exile 2 po polsku
 
-**[Polski](#polski) · [English](#english)**
+Nieoficjalne spolszczenie Path of Exile 2 dla wersji gry **1.0.1.2.2**. Działa z klientem ze strony GGG (`Content.ggpk`) i ze Steamem.
 
-## Polski
+**[Pobierz najnowszą wersję](../../releases/latest)** (`PoE2-po-polsku.zip`)
 
-Polski tekst w Path of Exile 2 (tłumaczenie maszynowe z poprawkami). Aktualne wydanie: wersja gry **1.0.0** (Steam build 27491293).
+> [!WARNING]
+> Zmiana plików gry łamie regulamin Grinding Gear Games i **może skończyć się banem**. Używasz na własne ryzyko.
+>
+> Instalacja i cofanie są sprawdzone na danych tej wersji gry, ale spolszczenie nie było jeszcze testowane podczas grania. Jeśli gra się wywala, użyj `Odinstaluj.bat` i zgłoś to w [Issues](../../issues).
 
-### Instalacja
-1. Zamknij Path of Exile 2.
-2. Pobierz `PoE2-Polish-DropIn.zip` z [Releases](https://github.com/Ancez/poe2-polish-patch/releases) i rozpakuj całe archiwum.
-3. Kliknij dwukrotnie `Install.bat`. Sam znajdzie grę, zrobi kopię zapasową i zainstaluje łatkę. Jeśli twoja wersja gry nie pasuje do łatki, niczego nie zmieni.
-4. Uruchom grę → **Opcje** (Options) → **Język** (Language) → **English**. Gra pokazuje teraz polski tekst.
+## Instalacja
 
-Nazwy przedmiotów zostają po angielsku, żeby mieściły się w opisach i zgadzały ze stroną handlu.
+1. Zaktualizuj grę, a potem zamknij ją razem z launcherem.
+2. Pobierz `PoE2-po-polsku.zip` i **wypakuj cały** do zwykłego folderu, np. na pulpit.
+3. Kliknij dwukrotnie `Instaluj.bat`. Sam znajdzie grę i zrobi kopię zapasową. Nie zamykaj okna, dopóki nie skończy.
+4. W grze wybierz **Options → Language → English**. Pod angielskim jest teraz polski.
 
-### Cofnięcie
-Kliknij dwukrotnie `Uninstall.bat`. Albo w Steam: prawy przycisk na Path of Exile 2 → **Właściwości** → **Zainstalowane pliki** → **Sprawdź spójność plików gry** (Verify integrity of game files).
+Nie trzeba instalować .NET ani niczego innego.
 
-### Po aktualizacji gry
-Steam zwykle sam przywraca oryginalny plik, więc gra wraca do angielskiego. Pobierz wydanie dla nowej wersji gry (wersja jest w tytule wydania); `Install.bat` nie zainstaluje starego.
+- **Nie znalazł gry?** Przeciągnij `Content.ggpk` (na Steamie: folder gry) na `Instaluj.bat`.
+- **Brak uprawnień?** Kliknij `Instaluj.bat` prawym przyciskiem i wybierz „Uruchom jako administrator”.
+- **Windows ostrzega przed plikiem?** Program nie jest podpisany cyfrowo. Kod jest w tym repo i możesz zbudować go samodzielnie.
 
-### Filtr przedmiotów
-1. Przeciągnij swój plik `.filter` na `LootFilter\Translate-Filter.bat` (jest w archiwum).
-2. Skopiuj utworzony plik `.pl.filter` do `Documents\My Games\Path of Exile 2`.
-3. Wybierz go w grze: **Opcje** (Options) → **Interfejs** (UI) → **Filtr przedmiotów** (Item Filter).
+## Cofnięcie
 
-### Uwaga
-Projekt nieoficjalny, niezwiązany z Grinding Gear Games. Zmiana plików gry narusza ich Warunki korzystania z usług. Używasz na własne ryzyko.
+Zamknij grę i kliknij `Odinstaluj.bat` w tym samym folderze. Nie usuwaj folderu `backup`, bo jest w nim oryginalny plik gry. Na Steamie możesz też użyć opcji „Sprawdź spójność plików gry”.
 
-## English
+## Po aktualizacji gry
 
-Puts Polish text in Path of Exile 2 (machine translated, then corrected). Current release: game version **1.0.0** (Steam build 27491293).
+Paczka pasuje tylko do wersji, pod którą powstała. Instalator porównuje sumę kontrolną i przy innej wersji niczego nie zmienia. Trzeba wtedy poczekać na nowe wydanie albo zbudować je samodzielnie.
 
-### Install
-1. Close Path of Exile 2.
-2. Download `PoE2-Polish-DropIn.zip` from [Releases](https://github.com/Ancez/poe2-polish-patch/releases) and unzip all of it.
-3. Double-click `Install.bat`. It finds the game, backs up your original file and installs the patch. If your game version doesn't match the patch, it changes nothing.
-4. Start the game → **Options** → **Language** → **English**. It now shows Polish.
+## Co jest przetłumaczone
 
-Item names stay English so they fit the tooltips and match the trade site.
+- Interfejs, umiejętności, statystyki, questy i dialogi, razem ok. 153 tysiące tekstów.
+- Większość tłumaczeń pochodzi z projektów rocky6777 i Anceza. Teksty, których brakowało, przetłumaczył automat Google, a część z nich poprawiono ręcznie. Nowe dialogi i opisy ze sklepu mogą brzmieć drętwo.
+- Po angielsku zostają nazwy przedmiotów (mieszczą się w ramkach i zgadzają z rynkiem) oraz wiadomości handlowe do innych graczy.
 
-### Undo
-Double-click `Uninstall.bat`. Or in Steam: right-click Path of Exile 2 → **Properties** → **Installed Files** → **Verify integrity of game files**.
+Złe tłumaczenie? Zgłoś je w [Issues](../../issues) albo popraw w [`src/fixes.pl.json`](src/fixes.pl.json). Terminy są w [słowniczku](src/glossary.pl.md).
 
-### After a game update
-Steam usually puts the original file back itself, so the game goes back to English. Get the release made for the new version (the version is in the release title); `Install.bat` won't install an old one.
+## Jak to działa
 
-### Loot filter
-1. Drag your `.filter` file onto `LootFilter\Translate-Filter.bat` (in the zip).
-2. Copy the `.pl.filter` it creates into `Documents\My Games\Path of Exile 2`.
-3. Pick it in **Options** → **UI** → **Item Filter**.
+1. `GgpkTool` wyciąga z gry tabele z tekstem. Gra jest otwarta tylko do odczytu.
+2. `src/build.mjs` podmienia angielskie teksty na polskie i pomija nazwy techniczne, których potrzebuje silnik gry.
+3. Wynik trafia do osobnej paczki danych i nowego indeksu.
+4. Instalator dodaje paczkę danych, podmienia indeks i sprawdza zapis. Jeśli coś się nie zgadza, przywraca oryginał.
 
-### Warning
-Unofficial, not made by Grinding Gear Games. Changing game files is against their Terms of Service. Use at your own risk.
+### Budowanie
 
-## Budowanie samemu / Build it yourself
-Wymaga / Needs: Node.js 20+, .NET SDK 8+, PowerShell 7, `oo2core_9_win64.dll` (z dowolnej gry na Unreal Engine / from any Unreal Engine game).
-```powershell
-git clone https://github.com/Ancez/poe2-polish-patch.git
-cd poe2-polish-patch
-git clone https://github.com/aianlinb/LibGGPK3.git
-npm install
-pwsh -File .\rebuild.ps1 -Oo2core 'C:\path\to\oo2core_9_win64.dll'
+Potrzebne: Windows z Git Bash, Node.js 20+, .NET SDK 8+ i własna kopia biblioteki Oodle (`oo2core`). Biblioteka jest zamknięta licencyjnie, więc nie ma jej w repo.
+
+```bash
+./build-package.sh "D:/Gry/Path of Exile 2/Content.ggpk" "1.0.1.2.2" "C:/sciezka/oo2core.dll"
 ```
-Tłumaczy nowy tekst i nakłada łatkę na twoją grę. Uruchom ponownie po każdej aktualizacji gry.
-Translates new text and patches your game. Run it again after every game update.
 
-Code: [MIT](LICENSE). Uses [LibGGPK3](https://github.com/aianlinb/LibGGPK3), [pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer) and [dat-schema](https://github.com/poe-tool-dev/dat-schema). Based on [rocky6777/poe2-polish-patch](https://github.com/rocky6777/poe2-polish-patch).
+## Creditsy
+
+Ten projekt stoi na cudzej pracy:
+
+- **[rocky6777/poe2-polish-patch](https://github.com/rocky6777/poe2-polish-patch)** (MIT): oryginalne spolszczenie, narzędzia do podmiany tekstów i [baza tłumaczeń](https://github.com/rocky6777/poe2-polish-translations).
+- **[Ancez/poe2-polish-patch](https://github.com/Ancez/poe2-polish-patch)** (MIT): wersja pod PoE2 1.0.0, naprawa crasha przy walce, słowniczek i ok. 43 tysiące poprawek. To repo jest zbudowane bezpośrednio na tym kodzie, z zachowaną historią commitów.
+- **[LibGGPK3](https://github.com/aianlinb/LibGGPK3)** od aianlinb (AGPL-3.0): odczyt i zapis `Content.ggpk` oraz paczek gry.
+- **[pathofexile-dat](https://github.com/SnosMe/poe-dat-viewer)** od SnosMe (MIT): odczyt tabel gry.
+- **[dat-schema](https://github.com/poe-tool-dev/dat-schema)** od poe-tool-dev (MIT): opis budowy tabel.
+- **Tłumacz Google**: tłumaczenie maszynowe.
+- **[Claude Code](https://claude.com/claude-code)**: pomoc przy kodzie i poprawkach tłumaczeń.
+
+Co doszło tutaj: obsługa klienta ze strony GGG, przenośny instalator dla obu wersji gry, dane pod 1.0.1.2.2 i dodatkowe poprawki tłumaczeń. Wcześniejszy opis projektu jest w [README-upstream.md](README-upstream.md).
+
+## Licencja
+
+Kod z poe2-polish-patch jest na licencji [MIT](LICENSE). `GgpkTool` korzysta z LibGGPK3, więc jest na [AGPL-3.0](GgpkTool/LICENSE). Licencje nie obejmują danych gry ani tekstów z niej pochodzących (© Grinding Gear Games).
+
+Projekt fanowski, niezwiązany z Grinding Gear Games i przez nich niewspierany.
