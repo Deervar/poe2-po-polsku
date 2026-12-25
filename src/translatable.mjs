@@ -15,6 +15,12 @@ const SKIP_COLUMNS = new Set(['Id']);
 // NPCPortraits.Name) which we still want translated.
 const SKIP_TABLE_COLUMNS = new Set([
   'Characters.Name', 'Characters.BaseClass',
+  // Internal columns the value heuristic lets through (some values contain spaces).
+  'MeleeTrails.EPKFile1', 'ExpeditionDeals.Arguments', 'HarvestCraftOptions.Parameters',
+  'NPCPortraits.Name', 'Expedition2RunesWeights.TableComments', 'AdvancedCraftingBenchCustomTags.Tag',
+  'DelveCraftingTags.ItemClass', 'SkillCraftingData.Name', 'ShapeShiftForms.Name',
+  // Whispers sent to other players: keep them readable for everyone.
+  'PlayerTradeWhisperFormats.Whisper',
 ]);
 
 // Columns we intentionally keep in the ENGLISH SOURCE for a DISPLAY reason (not a
@@ -141,7 +147,7 @@ export function noteTableColumns(table, cols) {
 
 export function shouldTranslate(column, value, table) {
   if (!value) return false;
-  if (value.startsWith('[DNT]')) return false;
+  if (/^\s*\[DNT/.test(value)) return false;
   // A column the schema hasn't named is unexplored: nobody has checked that it
   // holds display text, so leave it as the game ships it.
   if (!column) return false;
@@ -160,6 +166,6 @@ export function shouldTranslate(column, value, table) {
 
 // Value-only predicate (no column) for purging a cache built before these rules.
 export function valueIsNonText(value) {
-  return !value || value.startsWith('[DNT]') || looksLikeReference(value)
+  return !value || /^\s*\[DNT/.test(value) || looksLikeReference(value)
     || looksLikeIdentifier(value) || looksMachineMade(value) || looksLikeScript(value);
 }

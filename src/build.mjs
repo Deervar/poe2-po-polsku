@@ -314,6 +314,12 @@ async function main() {
   const fx = applyFixes(map, await loadFixes());
   console.log(`Applied ${fx.applied.toLocaleString()} reviewed fixes${fx.rejected ? ` (${fx.rejected} skipped for broken markup)` : ''}.`);
 
+  // Drop MT debris: zero-width characters and leftover batch/placeholder sentinels.
+  for (const [k, v] of map) {
+    const c = v.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/❮?\s*\d+\s*❯|[❲❳❮❯]/g, '');
+    if (c !== v && !/[\u200b-\u200d\ufeff❲❳❮❯]/.test(k)) map.set(k, c);
+  }
+
   // Font workaround: the game font has no glyph for U+0141 (capital "Ł"), so it
   // renders as nothing (an invisible character). Lowercase U+0142 ("ł") DOES
   // render, so we fold "Ł"->"ł" across all translated values. This keeps the

@@ -1,0 +1,23 @@
+﻿Path of Exile 2 po polsku, wersja gry 1.0.1.2.2 (klient ze strony GGG albo Steam)
+https://github.com/Deervar/poe2-po-polsku
+
+UWAGA: zmiana plików gry łamie regulamin GGG i może skończyć się banem. Robisz to na własne ryzyko.
+
+Instalacja
+1. Wypakuj cały zip do zwykłego folderu, np. na pulpit.
+2. Zamknij grę i launcher. Gra musi być zaktualizowana.
+3. Kliknij dwukrotnie Instaluj.bat. Sam znajdzie grę. Nie zamykaj okna w trakcie.
+   Jeśli nie znajdzie gry: przeciągnij Content.ggpk (Steam: folder gry) na Instaluj.bat.
+   Jeśli brak uprawnień: prawy przycisk -> Uruchom jako administrator.
+4. W grze: Options -> Language -> English. Pod angielskim jest teraz polski.
+
+Cofnięcie: zamknij grę i kliknij Odinstaluj.bat. Nie usuwaj folderu "backup", jest do tego potrzebny.
+Sprawdz.bat tylko odczytuje, czy paczka pasuje do gry i czy jest zainstalowana.
+
+Po aktualizacji gry ta paczka przestaje pasować i instalator jej nie wgra. Potrzebna jest nowa.
+
+Nazwy przedmiotów zostają po angielsku, żeby mieściły się w ramkach i zgadzały z rynkiem.
+
+Creditsy: rocky6777 i Ancez (poe2-polish-patch, MIT), aianlinb (LibGGPK3, AGPL-3.0),
+SnosMe (pathofexile-dat, MIT), poe-tool-dev (dat-schema, MIT).
+Projekt nieoficjalny, niezwiązany z Grinding Gear Games. Kod źródłowy: adres powyżej.

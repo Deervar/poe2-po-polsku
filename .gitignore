@@ -23,3 +23,7 @@ oo2core*.dll
 # misc
 oo2core-search.txt
 *.log
+
+# GgpkTool
+GgpkTool/bin/
+GgpkTool/obj/
