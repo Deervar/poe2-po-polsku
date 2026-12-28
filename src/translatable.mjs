@@ -19,6 +19,8 @@ const SKIP_TABLE_COLUMNS = new Set([
   'MeleeTrails.EPKFile1', 'ExpeditionDeals.Arguments', 'HarvestCraftOptions.Parameters',
   'NPCPortraits.Name', 'Expedition2RunesWeights.TableComments', 'AdvancedCraftingBenchCustomTags.Tag',
   'DelveCraftingTags.ItemClass', 'SkillCraftingData.Name', 'ShapeShiftForms.Name',
+  // Loot filters match Class rules on these; one unknown name rejects the whole filter.
+  'ItemClasses.Name',
   // Whispers sent to other players: keep them readable for everyone.
   'PlayerTradeWhisperFormats.Whisper',
 ]);
@@ -37,7 +39,7 @@ const SKIP_TABLE_COLUMNS = new Set([
 //   Words.Text/.Text2    rare-name fragments + UNIQUE names ("Goldrim", "Tabula Rasa")
 // Note: Words + Mods are shared with monster naming, so rare/magic MONSTER names go
 // English too. Everything else — stat lines, skills, UI, quests, dialogue, and class
-// names (ItemClasses.Name) — stays Polish. The loot-filter localizer needs no change:
+// names (ItemClassCategories.Text) — stays Polish. The loot-filter localizer needs no change:
 // with these columns untranslated, in-game names stay English, so English
 // `BaseType "..."` / `HasExplicitMod "..."` filter values already match as-is.
 const KEEP_SOURCE_TABLE_COLUMNS = new Set([

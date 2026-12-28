@@ -27,9 +27,10 @@ printf '{"gameVersion":"%s","baseIndexSha256":"%s","patchedIndexSha256":"%s","da
 dotnet publish GgpkTool/GgpkTool.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true \
   -p:EnableCompressionInSingleFile=true -p:DebugType=none $NOSL -p:OutDir="$PWD/out/pubobj/" -o out/pub
 cp out/pub/GgpkTool.exe "$P/narzedzie/"
-node test/check-output.mjs
+(cd out && /c/Windows/System32/tar.exe -a -cf PoE2-po-polsku.zip PoE2-po-polsku) & ZIP=$!
+node test/check-output.mjs & CHECK=$!
 # Instalacja i cofnięcie na nakładce w pamięci; plik gry jest otwarty tylko do odczytu.
 cp -r "$P" out/selftest-pkg
 GgpkTool/bin/Release/net8.0/GgpkTool.exe selftest "$GGPK" out/selftest-pkg
-(cd out && /c/Windows/System32/tar.exe -a -cf PoE2-po-polsku.zip PoE2-po-polsku)
+wait $CHECK; wait $ZIP
 echo "Gotowe: out/PoE2-po-polsku.zip"

@@ -26,6 +26,10 @@ Nie trzeba instalować .NET ani niczego innego.
 
 Zamknij grę i kliknij `Odinstaluj.bat` w tym samym folderze. Nie usuwaj folderu `backup`, bo jest w nim oryginalny plik gry. Na Steamie możesz też użyć opcji „Sprawdź spójność plików gry”.
 
+## Nowa wersja spolszczenia
+
+Najpierw kliknij `Odinstaluj.bat` w **starym** folderze, a potem `Instaluj.bat` w nowym.
+
 ## Po aktualizacji gry
 
 Paczka pasuje tylko do wersji, pod którą powstała. Instalator porównuje sumę kontrolną i przy innej wersji niczego nie zmienia. Trzeba wtedy poczekać na nowe wydanie albo zbudować je samodzielnie.
@@ -34,7 +38,7 @@ Paczka pasuje tylko do wersji, pod którą powstała. Instalator porównuje sum�
 
 - Interfejs, umiejętności, statystyki, questy i dialogi, razem ok. 153 tysiące tekstów.
 - Większość tłumaczeń pochodzi z projektów rocky6777 i Anceza. Teksty, których brakowało, przetłumaczył automat Google, a część z nich poprawiono ręcznie. Nowe dialogi i opisy ze sklepu mogą brzmieć drętwo.
-- Po angielsku zostają nazwy przedmiotów (mieszczą się w ramkach i zgadzają z rynkiem) oraz wiadomości handlowe do innych graczy.
+- Po angielsku zostają nazwy przedmiotów (mieszczą się w ramkach i zgadzają z rynkiem), klasy przedmiotów (wymagają ich filtry łupów) oraz wiadomości handlowe do innych graczy.
 
 Złe tłumaczenie? Zgłoś je w [Issues](../../issues) albo popraw w [`src/fixes.pl.json`](src/fixes.pl.json). Terminy są w [słowniczku](src/glossary.pl.md).
 
