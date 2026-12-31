@@ -1,6 +1,6 @@
 # Path of Exile 2 po polsku
 
-Nieoficjalne spolszczenie Path of Exile 2 dla wersji gry **1.0.1.2.2**. Działa z klientem ze strony GGG (`Content.ggpk`) i ze Steamem.
+Nieoficjalne spolszczenie Path of Exile 2 dla wersji gry **1.0.1.2.2** i **1.0.1.2.3** (ta sama paczka pasuje do obu). Działa z klientem ze strony GGG (`Content.ggpk`) i ze Steamem.
 
 **[Pobierz najnowszą wersję](../../releases/latest)** (`PoE2-po-polsku.zip`)
 
@@ -26,13 +26,31 @@ Nie trzeba instalować .NET ani niczego innego.
 
 Zamknij grę i kliknij `Odinstaluj.bat` w tym samym folderze. Nie usuwaj folderu `backup`, bo jest w nim oryginalny plik gry. Na Steamie możesz też użyć opcji „Sprawdź spójność plików gry”.
 
+## Nie wiesz, co zrobić? Kliknij `Sprawdz.bat`
+
+`Sprawdz.bat` tylko czyta pliki gry i niczego nie zmienia. Mówi, czy paczka pasuje do Twojej gry i czy spolszczenie jest wgrane. Użyj go po każdej aktualizacji gry albo gdy polski nagle zniknie.
+
+1. Zaktualizuj grę, a potem zamknij ją razem z launcherem.
+2. Kliknij dwukrotnie `Sprawdz.bat` w folderze z **najnowszą** paczką.
+3. Znajdź swój komunikat w tabeli:
+
+| Komunikat | Co to znaczy | Co zrobić |
+|---|---|---|
+| **Spolszczenie jest zainstalowane.** | Wszystko jest wgrane. | Nic. Jeśli w grze dalej jest angielski, ustaw Options → Language → English. |
+| **Gra jest oryginalna i pasuje do tej paczki.** | Spolszczenia nie ma, np. cofnęła je aktualizacja. | Kliknij `Instaluj.bat`. |
+| **Gra ma inną wersję niż ta paczka.** | Masz wgraną starszą wersję spolszczenia albo gra dostała nowe dane. | Jeśli masz folder starej paczki, kliknij w nim `Odinstaluj.bat`, a potem `Instaluj.bat` w nowym. Jeśli to nie pomoże, poczekaj na nowe wydanie. |
+| **Nie znalazłem Path of Exile 2.** | Gra jest w nietypowym folderze. | Przeciągnij `Content.ggpk` (na Steamie: folder gry) na `Sprawdz.bat`. Tak samo zrób potem z `Instaluj.bat`. |
+| **Pliki gry są zajęte.** | Gra albo launcher dalej działa. | Zamknij je i spróbuj ponownie. |
+
+Dalej nie działa? Zrób zrzut okna ze `Sprawdz.bat` i wrzuć go do [Issues](../../issues).
+
 ## Nowa wersja spolszczenia
 
-Najpierw kliknij `Odinstaluj.bat` w **starym** folderze, a potem `Instaluj.bat` w nowym.
+Najpierw kliknij `Odinstaluj.bat` w **starym** folderze, a potem `Instaluj.bat` w nowym. Dlatego nie usuwaj starego folderu, dopóki go nie odinstalujesz.
 
 ## Po aktualizacji gry
 
-Paczka pasuje tylko do wersji, pod którą powstała. Instalator porównuje sumę kontrolną i przy innej wersji niczego nie zmienia. Trzeba wtedy poczekać na nowe wydanie albo zbudować je samodzielnie.
+Nie każda aktualizacja psuje spolszczenie. Jeśli zmienił się tylko program gry, jak w 1.0.1.2.3, paczka dalej pasuje. Jeśli zmieniły się dane, instalator to wykryje i niczego nie ruszy. Trzeba wtedy poczekać na nowe wydanie albo zbudować je samodzielnie. Co masz u siebie, powie `Sprawdz.bat`.
 
 ## Co jest przetłumaczone
 
