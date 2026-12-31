@@ -22,6 +22,8 @@ Nie trzeba instalować .NET ani niczego innego.
 - **Brak uprawnień?** Kliknij `Instaluj.bat` prawym przyciskiem i wybierz „Uruchom jako administrator”.
 - **Windows ostrzega przed plikiem?** Program nie jest podpisany cyfrowo. Kod jest w tym repo i możesz zbudować go samodzielnie.
 
+- **„Inteligentna kontrola aplikacji zablokowała aplikację” albo „blocked by your organization's Device Guard policy”?** Zobacz [instrukcję niżej](#windows-blokuje-program-inteligentna-kontrola-aplikacji).
+
 ## Cofnięcie
 
 Zamknij grę i kliknij `Odinstaluj.bat` w tym samym folderze. Nie usuwaj folderu `backup`, bo jest w nim oryginalny plik gry. Na Steamie możesz też użyć opcji „Sprawdź spójność plików gry”.
@@ -43,6 +45,38 @@ Zamknij grę i kliknij `Odinstaluj.bat` w tym samym folderze. Nie usuwaj folderu
 | **Pliki gry są zajęte.** | Gra albo launcher dalej działa. | Zamknij je i spróbuj ponownie. |
 
 Dalej nie działa? Zrób zrzut okna ze `Sprawdz.bat` i wrzuć go do [Issues](../../issues).
+
+## Windows blokuje program (Inteligentna kontrola aplikacji)
+
+Ta funkcja Windows 11 blokuje programy bez podpisu cyfrowego, a `GgpkTool.exe` go nie ma. Program wtedy w ogóle nie startuje, więc nic w grze się nie zmienia. „Uruchom jako administrator” nie pomaga.
+
+### Gra ze Steama: skopiuj pliki ręcznie
+
+Nie trzeba niczego uruchamiać ani wyłączać ochrony.
+
+1. Zaktualizuj grę i ją zamknij.
+2. W Steamie kliknij grę prawym przyciskiem → Zarządzaj → Przeglądaj pliki lokalne i wejdź do folderu `Bundles2`.
+3. Sprawdź wersję danych: kliknij prawym przyciskiem w pustym miejscu → Otwórz w terminalu i wpisz:
+
+   ```powershell
+   (Get-FileHash .\_.index.bin).Hash
+   ```
+
+   Dla wersji 1.0.1.2.2 i 1.0.1.2.3 wynik zaczyna się od `54E351E4`. Jeśli jest inny, **nie kopiuj plików**, bo gra może przestać działać.
+4. Skopiuj `_.index.bin` z gry na pulpit. To kopia zapasowa.
+5. Z folderu `Bundles2` w paczce skopiuj do `Bundles2` w grze plik `_.index.bin` (zgódź się na zamianę) i cały folder `LibGGPK3`.
+6. W grze wybierz Options → Language → English.
+
+Cofnięcie: zamknij grę, wgraj z powrotem `_.index.bin` z pulpitu i usuń folder `LibGGPK3` z `Bundles2` w grze. Kopii z pulpitu używaj tylko do tej samej wersji gry. Po aktualizacji użyj w Steamie opcji „Sprawdź spójność plików gry”.
+
+### Klient ze strony GGG (`Content.ggpk`)
+
+Tu bez programu się nie da. Możesz:
+
+- **zostawić ochronę włączoną** i grać po angielsku (bezpieczniej), albo
+- **wyłączyć ją na czas instalacji:** Zabezpieczenia Windows → Kontrola aplikacji i przeglądarki → Inteligentna kontrola aplikacji. Windows przestaje wtedy blokować **wszystkie** niepodpisane programy, nie tylko ten. Rób to tylko na własnym komputerze i na własną odpowiedzialność.
+
+Najpierw zaktualizuj Windowsa. Na starszych wersjach wyłączonej ochrony nie da się włączyć ponownie bez resetu systemu ([FAQ Microsoftu](https://support.microsoft.com/pl-PL/Windows/Security/threat-malware-protection/smart-app-control-frequently-asked-questions)).
 
 ## Nowa wersja spolszczenia
 
